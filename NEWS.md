@@ -1,3 +1,16 @@
+# LOSYkolory 0.10.0 (01.12.2026)
+
+## Zmiany w paletach
+
+-   Paleta "kontynuacje" została rozszerzona o kolor odpowiadający wartości "Brak kontynuacji nauki".
+    -  Zmodyfikowano `daneKontynuacjeTypSzkPlec`, aby zawierały również wartość "Brak kontynuacji nauki" w kolumnie `kontynuacja`.
+    -  Zaktualizowano `wykresKontynuacjeTypSzkPlec` i `wykresKontynuacjeTypSzkPlecOld`;
+
+## Usunięte błędy
+
+-   Funkcje `compute_contrast_ratio()` i `compute_apca_contrast()` nie przypisują elementom zwracanych wektorów nazwy "red".
+-   Paleta "kontynuacje" obsługuje również wartość "W liceum ogólnokształcącym dla dorosłych".
+
 # LOSYkolory 0.9.1 (13.11.2026)
 
 ## Udoskonalenia
