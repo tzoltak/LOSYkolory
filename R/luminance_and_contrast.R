@@ -24,15 +24,15 @@ compute_relative_luminance <- function(x, errata = FALSE) {
     threshold <- 0.03928
   }
   x <- col2rgb(x) / 255
-  return(0.2126*ifelse(x["red", ] <= threshold,
-                       x["red", ]/12.92,
-                       ((x["red", ] + 0.055)/1.055)^2.4) +
-           0.7152*ifelse(x["green", ] <= threshold,
-                         x["green", ]/12.92,
-                         ((x["green", ] + 0.055)/1.055)^2.4) +
-           0.0722*ifelse(x["blue", ] <= threshold,
-                         x["blue", ]/12.92,
-                         ((x["blue", ] + 0.055)/1.055)^2.4))
+  return(unname(0.2126*ifelse(x["red", ] <= threshold,
+                              x["red", ]/12.92,
+                              ((x["red", ] + 0.055)/1.055)^2.4) +
+                  0.7152*ifelse(x["green", ] <= threshold,
+                                x["green", ]/12.92,
+                                ((x["green", ] + 0.055)/1.055)^2.4) +
+                  0.0722*ifelse(x["blue", ] <= threshold,
+                                x["blue", ]/12.92,
+                                ((x["blue", ] + 0.055)/1.055)^2.4)))
 }
 #' @title Obliczanie kontrastu
 #' @description
@@ -70,9 +70,9 @@ compute_contrast_ratio <- function(x, y) {
 compute_screen_luminance <- function(x) {
   x <- col2rgb(x) / 255
   Strc <- 2.4
-  return(0.2126729*x["red", ]^Strc +
-           0.7151522*x["green", ]^Strc +
-           0.0721750*x["blue", ]^Strc)
+  return(unname(0.2126729*x["red", ]^Strc +
+                  0.7151522*x["green", ]^Strc +
+                  0.0721750*x["blue", ]^Strc))
 }
 #' @title Obliczanie kontrastu
 #' @description
